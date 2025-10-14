@@ -50,6 +50,7 @@ async def get_token():
         "product": LIBRE_PRODUCT,
     }
     payload = {"email": LIBRE_EMAIL, "password": LIBRE_PASSWORD}
+    logger.debug(f"{url=}, {payload=}, {headers=}")
     async with httpx.AsyncClient() as client:
         resp = await client.post(url, headers=headers, json=payload)
         resp.raise_for_status()
